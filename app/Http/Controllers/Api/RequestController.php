@@ -8,7 +8,6 @@ use Illuminate\Http\Request;
 use App\Models\RequestStatus;
 use App\Models\FormPertanyaan;
 use App\Models\ListUploadForm;
-use App\Services\FonnteService;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
@@ -142,17 +141,16 @@ class RequestController extends Controller
                 'status' => $status,
                 'notes' => $notes,
             ];
-            $fonnteService = new FonnteService();
+            DB::commit(); // **Simpan Semua Perubahan Jika Berhasil**
+
             $message = "Detail Permohonan:\n";
-            $message .= "Nama: $permohonan->pemohon_nama\n";
-            $message .= "Warga Blok/Pepanthan: $permohonan->pemohon_warga_blok\n";
-            $message .= "Jenis Permohonan: $JenisPermohonan\n";
-            $message .= "Status: $status\n";
+            $message .= "Nama: {$permohonan->pemohon_nama}\n";
+            $message .= "Warga Blok/Pepanthan: {$permohonan->pemohon_warga_blok}\n";
+            $message .= "Jenis Permohonan: {$JenisPermohonan}\n";
+            $message .= "Status: {$status}\n";
             $message .= "Keterangan: " . $notes . "\n";
             $message .= "\nTerima kasih,\nAdmin Sekretariat GKJ Manahan Surakarta";
-            $fonnteService->sendMessage($permohonan->pemohon_hp_telepon, $message);
-
-            DB::commit(); // **Simpan Semua Perubahan Jika Berhasil**
+            send_wa($permohonan->pemohon_hp_telepon, $message, 'Api\RequestController');
 
             return response()->json([
                 'status' => true,

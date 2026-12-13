@@ -7,7 +7,6 @@ use App\Models\Role;
 use Filament\Actions;
 use App\Models\Verification;
 use App\Models\RequestStatus;
-use App\Services\FonnteService;
 use App\Mail\RequestStatusesMail;
 use App\Models\VerificationStatus;
 use Illuminate\Support\Facades\Mail;
@@ -77,15 +76,14 @@ class EditVerification extends EditRecord
             ];
             if ($this->record->pemohon_email) Mail::to($this->record->pemohon_email)->send(new RequestStatusesMail($data));
 
-            $fonnteService = new FonnteService();
             $message = "Detail Permohonan:\n";
-            $message .= "Nama: $this->record->pemohon_nama\n";
-            $message .= "Warga Blok/Pepanthan: $this->record->pemohon_warga_blok\n";
-            $message .= "Jenis Permohonan: $JenisPermohonan\n";
-            $message .= "Status: $verifName\n";
+            $message .= "Nama: {$this->record->pemohon_nama}\n";
+            $message .= "Warga Blok/Pepanthan: {$this->record->pemohon_warga_blok}\n";
+            $message .= "Jenis Permohonan: {$JenisPermohonan}\n";
+            $message .= "Status: {$verifName}\n";
             $message .= "Keterangan: " . $this->data['keterangan'] . "\n";
-            $message .= "\nThanks,\nAdmin Sekretariat GKJ Manahan Surakarta";
-            $fonnteService->sendMessage($this->record->pemohon_hp_telepon, $message);
+            $message .= "\nTerima kasih,\nAdmin Sekretariat GKJ Manahan Surakarta";
+            send_wa($this->record->pemohon_hp_telepon, $message, 'EditVerification');
         }
     }
 }

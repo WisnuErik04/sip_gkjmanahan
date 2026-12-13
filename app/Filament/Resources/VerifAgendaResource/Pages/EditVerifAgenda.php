@@ -6,7 +6,6 @@ use App\Models\Form;
 use Filament\Actions;
 use App\Models\AgendaJenis;
 use App\Models\AgendaDetail;
-use App\Services\FonnteService;
 use App\Models\AgendaKeterangan;
 use App\Mail\RequestStatusesMail;
 use Illuminate\Support\Facades\Mail;
@@ -84,14 +83,13 @@ class EditVerifAgenda extends EditRecord
         ];
         if ($this->record->pemohon_email) Mail::to($this->record->pemohon_email)->send(new RequestStatusesMail($data));
 
-        $fonnteService = new FonnteService();
         $message = "Detail Permohonan:\n";
-        $message .= "Nama: ".$this->record->pemohon_nama."\n";
-        $message .= "Warga Blok/Pepanthan: ".$this->record->pemohon_warga_blok."\n";
-        $message .= "Jenis Permohonan: $JenisPermohonan\n";
-        $message .= "Status: $status\n";
+        $message .= "Nama: {$this->record->pemohon_nama}\n";
+        $message .= "Warga Blok/Pepanthan: {$this->record->pemohon_warga_blok}\n";
+        $message .= "Jenis Permohonan: {$JenisPermohonan}\n";
+        $message .= "Status: {$status}\n";
         $message .= "Keterangan: " . $notes . "\n";
         $message .= "\nTerima kasih,\nAdmin Sekretariat GKJ Manahan Surakarta";
-        $fonnteService->sendMessage($this->record->pemohon_hp_telepon, $message);
+        send_wa($this->record->pemohon_hp_telepon, $message, 'EditVerifAgenda');
     }
 }

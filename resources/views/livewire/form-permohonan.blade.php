@@ -417,6 +417,8 @@
         @if ($currentStep === 4)
             <div class="p-4 rounded-lg shadow-md mt-5 bg-white">
                 <h3 class="text-lg font-semibold text-center">Unggah Dokumen</h3>
+                <p class="text-sm text-gray-600 mb-4">Silakan unggah dokumen yang diperlukan sesuai dengan
+                    permohonan Anda dan pastikan unggah file berhasil sebelum melanjutkan tahapan, atau dikirimkan melalui nomor WA call center Gereja.</p>
                 {{-- <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-2" wire:ignore> --}}
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-2">
                     @if (!isset($listUploads) || count($listUploads) === 0)
